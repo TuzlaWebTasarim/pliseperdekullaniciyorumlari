@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green: #83bd81;
+  --green-light: #a8d4a6;
+  --green-dark: #5a9458;
+  --green-pale: #f0f8f0;
+  --slate: #404e5e;
+  --slate-light: #6b7a8d;
+  --slate-dark: #2d3748;
+  --slate-pale: #f4f6f8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background: #ffffff;
+  color: #404e5e;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Masonry Reviews Grid ─── */
+.reviews-masonry {
+  columns: 1;
+  column-gap: 1.5rem;
+}
+@media (min-width: 640px) { .reviews-masonry { columns: 2; } }
+@media (min-width: 1024px) { .reviews-masonry { columns: 3; } }
+.review-break { break-inside: avoid; margin-bottom: 1.5rem; }
+
+/* ─── FAQ Accordion ─── */
+.faq-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.38s cubic-bezier(.4,0,.2,1), opacity 0.3s ease;
+}
+.faq-body.open { max-height: 700px; opacity: 1; }
+
+/* ─── Pleat Divider ─── */
+.pleat-wave { width: 100%; overflow: hidden; line-height: 0; }
+.pleat-wave svg { display: block; }
+
+/* ─── Mobile Products Scroll ─── */
+@media (max-width: 767px) {
+  .products-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+  }
+  .products-scroll::-webkit-scrollbar { display: none; }
+  .product-snap {
+    scroll-snap-align: start;
+    flex: 0 0 260px;
+  }
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f4f6f8; }
+::-webkit-scrollbar-thumb { background: #83bd81; border-radius: 4px; }
+
+/* ─── Focus Ring ─── */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #83bd81;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Section Fade-in ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.65s ease forwards; }
+
+/* ─── Green Gradient Hero ─── */
+.hero-bg {
+  background: linear-gradient(135deg, #ffffff 0%, #f7fbf7 60%, #edf6ec 100%);
+}
+
+/* ─── Stat Number ─── */
+.stat-number {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: #83bd81;
+  line-height: 1;
+}
+
+/* ─── Underline Link ─── */
+.inner-link {
+  color: #5a9458;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #a8d4a6;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.inner-link:hover { color: #404e5e; }
+
+/* ─── Mobile bottom bar spacing ─── */
+@media (max-width: 767px) {
+  .mobile-bottom-space { padding-bottom: 72px; }
+}
+
+/* ─── Process line connector ─── */
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #83bd81, #a8d4a6);
+}
