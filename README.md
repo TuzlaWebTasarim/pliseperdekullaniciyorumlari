@@ -36,3 +36,7 @@ npm start
 ## İletişim
 
 Daha fazla bilgi için [Fenetre Systems](https://www.fenetresystems.com) adresini ziyaret edebilirsiniz.
+
+---
+
+Son güncelleme: 2026
